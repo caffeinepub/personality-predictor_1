@@ -1,0 +1,107 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-text-input-interface-where-users-can-paste-or-type-social-media-post-text-up-to-2000-characters-and-submit-it-for-personality-analysis-show-a-character-counter-and-a-clear-submit-button-display-a-loading-state-while-prediction-is-being-processed",
+      "featureTitle": "Build a text input interface where users can paste or type social media post text (up to 2000 characters) and submit it for personality analysis. Show a character counter and a clear submit button. Display a loading state while prediction is being processed.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/TextInputSection.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-display-the-personality-prediction-results-as-an-interactive-radar-spider-chart-and-individual-trait-progress-bars-showing-the-big-five-scores-each-trait-should-include-its-name-score-percentage-and-a-short-one-sentence-description-of-what-the-trait-means",
+      "featureTitle": "Display the personality prediction results as an interactive radar/spider chart and individual trait progress bars showing the Big Five scores. Each trait should include its name, score percentage, and a short one-sentence description of what the trait means.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ResultsDisplay.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-include-an-informational-section-on-the-page-that-explains-the-big-five-personality-model-ocean-how-the-prediction-system-analyzes-text-and-a-disclaimer-that-the-tool-is-for-educational-entertainment-purposes-only-this-section-should-be-collapsible-or-in-a-dedicated-how-it-works-area",
+      "featureTitle": "Include an informational section on the page that explains the Big Five personality model (OCEAN), how the prediction system analyzes text, and a disclaimer that the tool is for educational/entertainment purposes only. This section should be collapsible or in a dedicated 'How It Works' area.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/HowItWorksSection.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-display-a-scrollable-recent-predictions-history-panel-showing-the-last-10-analyses-each-entry-should-show-a-truncated-text-snippet-first-80-characters-the-dominant-personality-trait-and-the-timestamp-clicking-an-entry-should-reload-and-display-its-full-results",
+      "featureTitle": "Display a scrollable recent predictions history panel showing the last 10 analyses. Each entry should show a truncated text snippet (first 80 characters), the dominant personality trait, and the timestamp. Clicking an entry should reload and display its full results.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/HistoryPanel.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-cohesive-dark-mode-visual-theme-inspired-by-neural-networks-and-data-science-deep-navy-charcoal-backgrounds-neon-cyan-and-magenta-accent-colors-modern-sans-serif-typography-subtle-grid-or-circuit-board-background-texture-and-smooth-animated-transitions-enforce-this-theme-consistently-across-all-pages-and-components",
+      "featureTitle": "Apply a cohesive dark-mode visual theme inspired by neural networks and data science — deep navy/charcoal backgrounds, neon cyan and magenta accent colors, modern sans-serif typography, subtle grid or circuit-board background texture, and smooth animated transitions. Enforce this theme consistently across all pages and components.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

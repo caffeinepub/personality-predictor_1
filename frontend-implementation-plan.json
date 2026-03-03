@@ -1,0 +1,128 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "PersonaLens - Personality Prediction from Social Media Text",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Build text input interface with character counter and loading state for personality analysis",
+      "acceptanceCriteria": [
+        "Textarea accepts up to 2000 characters with a live character counter displayed",
+        "Submit button is disabled when input is empty or while a request is in-flight",
+        "A loading spinner or skeleton state is shown while awaiting the backend response",
+        "Input clears or retains text after submission with a visible success transition"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/TextInputSection.tsx",
+          "operation": "create",
+          "description": "Create TextInputSection component with a textarea (max 2000 chars), live character counter, submit button that disables when empty or loading, and loading state visual feedback. Call backend.predictPersonality(text) on submit and emit results to parent via callback."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render TextInputSection component. Wire its onPredictionComplete callback to update application state with prediction results. Manage loading state and pass it down to TextInputSection."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Display personality prediction results as radar chart and progress bars with trait descriptions",
+      "acceptanceCriteria": [
+        "A radar/spider chart renders all five Big Five traits with the predicted scores",
+        "Each trait is also shown as a labeled progress bar beneath the chart",
+        "Each trait label includes a tooltip or inline description explaining the trait",
+        "Results section is only visible after a successful prediction response"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ResultsDisplay.tsx",
+          "operation": "create",
+          "description": "Create ResultsDisplay component that accepts PersonalityTraits object as prop. Render a radar/spider chart (using recharts or similar) showing all five Big Five traits. Below the chart, render five labeled progress bars with tooltips/descriptions for Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism. Convert bigint scores to percentages for display. Only render when results are available."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and conditionally render ResultsDisplay component when prediction results are available. Pass the PersonalityTraits object from state to ResultsDisplay."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add informational section explaining Big Five model, prediction approach, and disclaimer",
+      "acceptanceCriteria": [
+        "A dedicated 'How It Works' section explains the Big Five (OCEAN) model",
+        "The section describes the text-analysis approach used for prediction",
+        "A disclaimer about educational/entertainment use is clearly visible",
+        "The section is collapsible or visually separated from the main interaction area"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HowItWorksSection.tsx",
+          "operation": "create",
+          "description": "Create HowItWorksSection component as a collapsible accordion or expandable card. Include content explaining the Big Five (OCEAN) personality model, the text-analysis heuristic approach used for predictions, and a prominent disclaimer stating the tool is for educational/entertainment purposes only. Use shadcn/ui Accordion or Collapsible component for interactivity."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render HowItWorksSection component in a visually separated area (e.g., below the main input/results section or in a sidebar). Ensure it is accessible but does not interfere with the primary interaction flow."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Display scrollable recent predictions history with click-to-view functionality",
+      "acceptanceCriteria": [
+        "A history panel lists the last 10 predictions fetched from the backend",
+        "Each history item shows a text snippet, dominant trait label, and formatted timestamp",
+        "Clicking a history item populates the results view with that prediction's scores",
+        "History panel refreshes automatically after each new prediction"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HistoryPanel.tsx",
+          "operation": "create",
+          "description": "Create HistoryPanel component that calls backend.getPredictionHistory() and displays the last 10 Prediction objects. For each item, show truncated text (first 80 chars), the dominant trait (highest score trait name), and formatted timestamp. Make each item clickable; on click, emit the full Prediction to parent via callback. Include automatic refresh logic after new predictions."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render HistoryPanel component. Wire its onHistoryItemClick callback to update application state with the selected prediction's results, triggering ResultsDisplay to show them. Trigger history refresh after each new prediction is created."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply cohesive dark-mode neural network theme with neon accents, circuit texture, and smooth animations",
+      "acceptanceCriteria": [
+        "All pages use a consistent dark background (deep navy or charcoal)",
+        "Accent colors (neon cyan and magenta) are used for interactive elements, highlights, and chart colors",
+        "A subtle background texture (grid or circuit pattern) is visible site-wide",
+        "Animated transitions are present on result reveals and section expansions",
+        "Typography uses a clean modern sans-serif font consistently throughout"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to enforce dark-mode theme with deep navy/charcoal background colors. Add CSS custom properties for neon cyan and magenta accent colors. Apply a subtle grid or circuit-board background texture to the body. Define smooth animated transitions for reveals and expansions. Ensure modern sans-serif typography is set globally."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom colors for deep navy background, neon cyan, and neon magenta. Add background pattern utilities for circuit/grid texture. Configure default transition durations and easing for smooth animations. Ensure sans-serif font family is prioritized."
+        },
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create AppLayout wrapper component that applies the neural network theme layout with consistent dark background, circuit texture, and animated page transitions. Include header with the logo (frontend/public/assets/generated/app-logo.dim_256x256.png) and site title. This layout will wrap all main content."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap the entire application content in AppLayout component to enforce consistent dark theme, background texture, and layout structure. Ensure hero banner image (frontend/public/assets/generated/hero-banner.dim_1400x500.png) is displayed prominently in the header or top section."
+        }
+      ]
+    }
+  ]
+}

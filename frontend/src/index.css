@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Deep navy dark theme */
+    --background: 0.13 0.02 265;
+    --foreground: 0.93 0.02 240;
+    --card: 0.16 0.025 265;
+    --card-foreground: 0.93 0.02 240;
+    --popover: 0.18 0.025 265;
+    --popover-foreground: 0.93 0.02 240;
+    --primary: 0.78 0.18 195;
+    --primary-foreground: 0.1 0.02 265;
+    --secondary: 0.2 0.03 265;
+    --secondary-foreground: 0.85 0.02 240;
+    --muted: 0.2 0.025 265;
+    --muted-foreground: 0.6 0.04 240;
+    --accent: 0.72 0.22 330;
+    --accent-foreground: 0.1 0.02 265;
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.28 0.04 265;
+    --input: 0.22 0.03 265;
+    --ring: 0.78 0.18 195;
+
+    /* Chart colors */
+    --chart-1: 0.78 0.18 195;
+    --chart-2: 0.72 0.22 330;
+    --chart-3: 0.75 0.2 145;
+    --chart-4: 0.8 0.18 60;
+    --chart-5: 0.7 0.2 280;
+
+    /* Neon accents */
+    --neon-cyan: 0.82 0.2 195;
+    --neon-magenta: 0.72 0.25 330;
+    --neon-green: 0.78 0.2 145;
+    --neon-purple: 0.7 0.22 280;
+
+    --sidebar: 0.15 0.025 265;
+    --sidebar-foreground: 0.93 0.02 240;
+    --sidebar-primary: 0.78 0.18 195;
+    --sidebar-primary-foreground: 0.1 0.02 265;
+    --sidebar-accent: 0.2 0.03 265;
+    --sidebar-accent-foreground: 0.85 0.02 240;
+    --sidebar-border: 0.28 0.04 265;
+    --sidebar-ring: 0.78 0.18 195;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    background-image:
+      radial-gradient(circle at 20% 50%, oklch(0.78 0.18 195 / 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, oklch(0.72 0.22 330 / 0.04) 0%, transparent 50%),
+      linear-gradient(oklch(0.13 0.02 265 / 0.97) 0%, oklch(0.13 0.02 265 / 0.97) 100%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234a9eff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer utilities {
+  .neon-text-cyan {
+    color: oklch(var(--neon-cyan));
+    text-shadow: 0 0 20px oklch(var(--neon-cyan) / 0.5), 0 0 40px oklch(var(--neon-cyan) / 0.2);
+  }
+
+  .neon-text-magenta {
+    color: oklch(var(--neon-magenta));
+    text-shadow: 0 0 20px oklch(var(--neon-magenta) / 0.5), 0 0 40px oklch(var(--neon-magenta) / 0.2);
+  }
+
+  .neon-border-cyan {
+    border-color: oklch(var(--neon-cyan) / 0.4);
+    box-shadow: 0 0 10px oklch(var(--neon-cyan) / 0.1), inset 0 0 10px oklch(var(--neon-cyan) / 0.05);
+  }
+
+  .neon-border-magenta {
+    border-color: oklch(var(--neon-magenta) / 0.4);
+    box-shadow: 0 0 10px oklch(var(--neon-magenta) / 0.1), inset 0 0 10px oklch(var(--neon-magenta) / 0.05);
+  }
+
+  .glass-card {
+    background: oklch(0.16 0.025 265 / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(0.28 0.04 265 / 0.6);
+  }
+
+  .circuit-bg {
+    background-image:
+      linear-gradient(oklch(0.78 0.18 195 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.78 0.18 195 / 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, oklch(0.82 0.2 195), oklch(0.72 0.25 330));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out forwards;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 10px oklch(0.78 0.18 195 / 0.3); }
+    50% { box-shadow: 0 0 25px oklch(0.78 0.18 195 / 0.6), 0 0 50px oklch(0.78 0.18 195 / 0.2); }
+  }
+}

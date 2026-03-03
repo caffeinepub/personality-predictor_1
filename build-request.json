@@ -1,0 +1,139 @@
+{
+  "kind": "build_request",
+  "title": "Personality Prediction from Social Media Text",
+  "projectName": "PersonaLens",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend actor in Motoko that accepts a text string input and returns a simulated personality prediction result. The prediction should compute trait scores for the Big Five personality model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) based on keyword frequency and linguistic heuristics derived from the input text. Store a history of past predictions (text snippet + results + timestamp) in stable memory.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "personality prediction from social media text using machine learning"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes a `predictPersonality(text: Text)` function returning Big Five trait scores as percentages (0–100)",
+        "Backend exposes a `getPredictionHistory()` function returning the last 20 predictions",
+        "Trait scores are computed deterministically from input text using keyword/heuristic analysis",
+        "Prediction history persists across canister upgrades using stable storage"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Build a text input interface where users can paste or type social media post text (up to 2000 characters) and submit it for personality analysis. Show a character counter and a clear submit button. Display a loading state while prediction is being processed.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a website regarding personality prediction from social media text"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Textarea accepts up to 2000 characters with a live character counter displayed",
+        "Submit button is disabled when input is empty or while a request is in-flight",
+        "A loading spinner or skeleton state is shown while awaiting the backend response",
+        "Input clears or retains text after submission with a visible success transition"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Display the personality prediction results as an interactive radar/spider chart and individual trait progress bars showing the Big Five scores. Each trait should include its name, score percentage, and a short one-sentence description of what the trait means.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Visual representation of personality scores/results (charts or graphs)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A radar/spider chart renders all five Big Five traits with the predicted scores",
+        "Each trait is also shown as a labeled progress bar beneath the chart",
+        "Each trait label includes a tooltip or inline description explaining the trait",
+        "Results section is only visible after a successful prediction response"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Include an informational section on the page that explains the Big Five personality model (OCEAN), how the prediction system analyzes text, and a disclaimer that the tool is for educational/entertainment purposes only. This section should be collapsible or in a dedicated 'How It Works' area.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Informational section explaining the personality model used and how predictions work"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A dedicated 'How It Works' section explains the Big Five (OCEAN) model",
+        "The section describes the text-analysis approach used for prediction",
+        "A disclaimer about educational/entertainment use is clearly visible",
+        "The section is collapsible or visually separated from the main interaction area"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Display a scrollable recent predictions history panel showing the last 10 analyses. Each entry should show a truncated text snippet (first 80 characters), the dominant personality trait, and the timestamp. Clicking an entry should reload and display its full results.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "personality prediction from social media text"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A history panel lists the last 10 predictions fetched from the backend",
+        "Each history item shows a text snippet, dominant trait label, and formatted timestamp",
+        "Clicking a history item populates the results view with that prediction's scores",
+        "History panel refreshes automatically after each new prediction"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Apply a cohesive dark-mode visual theme inspired by neural networks and data science — deep navy/charcoal backgrounds, neon cyan and magenta accent colors, modern sans-serif typography, subtle grid or circuit-board background texture, and smooth animated transitions. Enforce this theme consistently across all pages and components.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages use a consistent dark background (deep navy or charcoal)",
+        "Accent colors (neon cyan and magenta) are used for interactive elements, highlights, and chart colors",
+        "A subtle background texture (grid or circuit pattern) is visible site-wide",
+        "Animated transitions are present on result reveals and section expansions",
+        "Typography uses a clean modern sans-serif font consistently throughout"
+      ]
+    }
+  ],
+  "constraints": [
+    "Personality prediction logic must run entirely within the Motoko backend using heuristic/keyword analysis — no external ML API calls",
+    "Do not use real user authentication; the app should be accessible without login",
+    "All frontend paths under frontend/src/hooks/ and frontend/src/components/ui are read-only and must not be modified"
+  ],
+  "nonGoals": [
+    "Integration with actual trained ML models or external AI/NLP APIs",
+    "MBTI type prediction (only Big Five / OCEAN model is in scope)",
+    "Real-time social media API scraping or OAuth login to social platforms",
+    "User accounts or persistent per-user profiles",
+    "Mobile app or native wrapper"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Abstract neural network / brain-data visualization hero banner with deep navy background, glowing cyan and magenta node connections, and subtle circuit patterns (hero-banner.dim_1400x500.png)",
+      "Circular logo mark featuring a stylized brain silhouette with data stream lines in neon cyan on dark background (app-logo.dim_256x256.png)"
+    ],
+    "edits": []
+  }
+}

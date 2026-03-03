@@ -1,0 +1,20 @@
+{
+  "backend/main.mo": "Motoko actor that analyzes text to produce Big Five personality trait scores using simple heuristics, and stores/retrieves prediction history via a list.",
+  "feature_evidence.json": "Feature evidence report mapping each product feature (text input, results display, how-it-works, history panel) to their implementing frontend files and component dependencies.",
+  "frontend-file-summaries.txt": "JSON document containing one-sentence summaries of each frontend source file, describing their roles in the personality predictor UI.",
+  "frontend/index.css": "Tailwind base stylesheet defining CSS custom property tokens for light and dark themes including background, foreground, chart, and sidebar colors.",
+  "frontend/index.html": "Minimal HTML entry point that mounts the React app into a root div and loads the main TypeScript module.",
+  "frontend/src/App.tsx": "Root React component that manages current personality traits state and wires together TextInputSection, ResultsDisplay, HistoryPanel, and HowItWorksSection in a two-column layout.",
+  "frontend/src/components/AppLayout.tsx": "Page shell component providing a sticky header with logo and nav, a hero banner image, a main content slot, and a footer with disclaimer text.",
+  "frontend/src/components/HistoryPanel.tsx": "Sticky scrollable panel that fetches and displays the last 10 personality predictions with dominant trait badges, relative timestamps, skeleton loading states, and click-to-reload functionality.",
+  "frontend/src/components/HowItWorksSection.tsx": "Renders an expandable accordion section explaining the Big Five (OCEAN) personality model, how the AI analysis works, and relevant disclaimers, using styled trait cards with color-coded letters.",
+  "frontend/src/components/ResultsDisplay.tsx": "Displays personality analysis results as a radar chart and individual trait score bars, highlighting the dominant trait, using Recharts and shadcn UI tooltip components.",
+  "frontend/src/components/TextInputSection.tsx": "Provides a textarea for users to input text for personality analysis, with example presets, character limit tracking, and submission via the usePredictPersonality mutation hook.",
+  "frontend/src/hooks/useActor.ts": "Custom hook that creates and caches an ICP backend actor using React Query, returning either an authenticated or anonymous actor based on the current Internet Identity, and invalidating dependent queries when the actor changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Implements an Internet Identity authentication context provider and hook using DFINITY's AuthClient, managing login, logout, and identity persistence with status tracking.",
+  "frontend/src/hooks/useQueries.ts": "Defines React Query hooks for fetching prediction history (useGetPredictionHistory) and submitting personality prediction requests (usePredictPersonality) via the backend actor.",
+  "frontend/src/index.css": "Global stylesheet defining a deep navy dark theme with OKLCH CSS variables, neon accent utilities, glassmorphism card styles, gradient text, and custom animations using Tailwind layers.",
+  "frontend/src/main.tsx": "Application entry point that mounts the React app wrapped with QueryClientProvider and InternetIdentityProvider.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration for the frontend, extending the default theme with custom colors (using oklch), fonts, shadows, keyframe animations, and plugins for typography, container queries, and animate.",
+  "project_state.json": "Tracks the overall project state including version, summary, architectural notes, existing features, and image requirements for a personality prediction web app using Big Five/MBTI ML models."
+}

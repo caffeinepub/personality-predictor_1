@@ -1,0 +1,69 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-01T18:16:02.735Z",
+  "summary": "The diff implements most of the required features across REQ-1 through REQ-6. However, REQ-1 has critical gaps: the backend does not use keyword/heuristic analysis (trait scores are computed via simple arithmetic on text length/size, not keyword frequency), history does not persist in stable memory across upgrades, and getPredictionHistory() returns all predictions rather than capping at 20. The frontend implementation is comprehensive and largely satisfies REQ-2 through REQ-6.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Trait scores are computed deterministically from input text using keyword/heuristic analysis (keyword frequency and linguistic heuristics)",
+      "reason": "The analyzeText function in backend/main.mo uses only text.size() arithmetic (modulo operations) and a single comparison, with no keyword lists or linguistic heuristics. This does not satisfy keyword frequency and linguistic heuristics derived from the input text.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "Prediction history persists across canister upgrades using stable storage",
+      "reason": "The predictionsList is declared as a regular non-stable variable using List.empty(). There is no stable variable declaration or pre/postupgrade hooks to persist history across canister upgrades.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "getPredictionHistory() returns the last 20 predictions",
+      "reason": "The getPredictionHistory() function returns the full predictionsList without any cap. The 20-prediction limit specified in the backend AC is not implemented.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Example text buttons (Intellectual, Extrovert, Anxious) for pre-filling the textarea",
+      "reason": "The build request only requires a textarea input with character counter and submit button. Pre-fill example text buttons were not requested.",
+      "evidence": [
+        "frontend/src/components/TextInputSection.tsx"
+      ]
+    },
+    {
+      "description": "Manual refresh button on the history panel",
+      "reason": "The build request specifies automatic refresh after each new prediction but does not request a manual refresh/refetch button.",
+      "evidence": [
+        "frontend/src/components/HistoryPanel.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.85,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AppLayout.tsx",
+    "frontend/src/components/HistoryPanel.tsx",
+    "frontend/src/components/HowItWorksSection.tsx",
+    "frontend/src/components/ResultsDisplay.tsx",
+    "frontend/src/components/TextInputSection.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

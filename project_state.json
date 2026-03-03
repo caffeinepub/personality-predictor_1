@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "A website for personality prediction from social media text using machine learning. Users can input social media text and receive predictions about their personality traits (e.g., Big Five / MBTI) based on ML models.",
+  "architectural_notes": [
+    "ML personality prediction likely uses NLP techniques (e.g., TF-IDF, transformers) on input text",
+    "Frontend should be responsive and user-friendly for text input and results display",
+    "Consider using a pre-trained model or mock ML logic for demo purposes if no backend is available"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Abstract neural network / brain-data visualization hero banner with deep navy background, glowing cyan and magenta node connections, and subtle circuit patterns (hero-banner.dim_1400x500.png)\n- Circular logo mark featuring a stylized brain silhouette with data stream lines in neon cyan on dark background (app-logo.dim_256x256.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-a-text-input-interface-where-users-can-paste-or-type-social-media-post-text-up-to-2000-characters-and-submit-it-for-personality-analysis-show-a-character-counter-and-a-clear-submit-button-display-a-loading-state-while-prediction-is-being-processed",
+      "title": "Build a text input interface where users can paste or type social media post text (up to 2000 characters) and submit it for personality analysis. Show a character counter and a clear submit button. Display a loading state while prediction is being processed.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-the-personality-prediction-results-as-an-interactive-radar-spider-chart-and-individual-trait-progress-bars-showing-the-big-five-scores-each-trait-should-include-its-name-score-percentage-and-a-short-one-sentence-description-of-what-the-trait-means",
+      "title": "Display the personality prediction results as an interactive radar/spider chart and individual trait progress bars showing the Big Five scores. Each trait should include its name, score percentage, and a short one-sentence description of what the trait means.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-include-an-informational-section-on-the-page-that-explains-the-big-five-personality-model-ocean-how-the-prediction-system-analyzes-text-and-a-disclaimer-that-the-tool-is-for-educational-entertainment-purposes-only-this-section-should-be-collapsible-or-in-a-dedicated-how-it-works-area",
+      "title": "Include an informational section on the page that explains the Big Five personality model (OCEAN), how the prediction system analyzes text, and a disclaimer that the tool is for educational/entertainment purposes only. This section should be collapsible or in a dedicated 'How It Works' area.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-a-scrollable-recent-predictions-history-panel-showing-the-last-10-analyses-each-entry-should-show-a-truncated-text-snippet-first-80-characters-the-dominant-personality-trait-and-the-timestamp-clicking-an-entry-should-reload-and-display-its-full-results",
+      "title": "Display a scrollable recent predictions history panel showing the last 10 analyses. Each entry should show a truncated text snippet (first 80 characters), the dominant personality trait, and the timestamp. Clicking an entry should reload and display its full results.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-dark-mode-visual-theme-inspired-by-neural-networks-and-data-science-deep-navy-charcoal-backgrounds-neon-cyan-and-magenta-accent-colors-modern-sans-serif-typography-subtle-grid-or-circuit-board-background-texture-and-smooth-animated-transitions-enforce-this-theme-consistently-across-all-pages-and-components",
+      "title": "Apply a cohesive dark-mode visual theme inspired by neural networks and data science — deep navy/charcoal backgrounds, neon cyan and magenta accent colors, modern sans-serif typography, subtle grid or circuit-board background texture, and smooth animated transitions. Enforce this theme consistently across all pages and components.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Text input interface for social media posts/text submission",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Personality prediction results display (e.g., Big Five traits or MBTI type)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "ML-based backend or integration for personality classification from text",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Visual representation of personality scores/results (charts or graphs)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Informational section explaining the personality model used and how predictions work",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Create a backend actor in Motoko that accepts a text string input and returns a simulated personality prediction result. The prediction should compute trait scores for the Big Five personality model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) based on keyword frequency and linguistic heuristics derived from the input text. Store a history of past predictions (text snippet + results + timestamp) in stable memory.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Personality Predictor",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
